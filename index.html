@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parkini App – Dark UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --primary:#caff33;
+    --bg:#000;
+    --card:#111;
+    --card-hover:#1a1a1a;
+    --text:#fff;
+    --muted:#aaa;
+    --border:#222;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* HEADER */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 50px;
+    background:#000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    color:var(--primary);
+    font-size:24px;
+    font-weight:700;
+}
+
+nav a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+nav a:hover{
+    color:var(--primary);
+}
+
+/* HERO */
+.hero{
+    padding:130px 40px 60px;
+    text-align:center;
+    animation:fadeDown 1s ease;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:600px;
+    margin:auto;
+    color:var(--muted);
+    font-size:18px;
+}
+
+/* STATS */
+.stats{
+    background:#0a0a0a;
+    padding:50px 30px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    text-align:center;
+}
+
+.stat{
+    animation:fadeUp 1s ease;
+}
+
+.stat h2{
+    color:var(--primary);
+    font-size:36px;
+}
+
+/* CARDS */
+.cards{
+    padding:60px 40px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:var(--card);
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    transition:.4s;
+    animation:fadeUp 1.2s ease;
+}
+
+.card i{
+    font-size:42px;
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.card:hover{
+    background:var(--card-hover);
+    transform:translateY(-10px) scale(1.03);
+}
+
+/* TESTIMONIALS */
+.testimonials{
+    padding:60px 40px;
+}
+
+.f22{
+    font-size:42px;
+    margin-bottom:60px;
+    text-align:center;
+}
+
+.test-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+   
+}
+
+.test{
+    background:var(--card);
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    animation:fadeUp 1.3s ease;
+     transition:.4s;
+    animation:fadeUp 1.2s ease;
+}
+
+.test p{
+    color:var(--muted);
+    margin-bottom:10px;
+}
+
+.test strong{
+    color:var(--primary);
+}
+.test:hover{
+    background:var(--card-hover);
+    transform:translateY(-10px) scale(1.03);
+     animation:fadeUp 0.5s ease;
+}
+
+/* CTA */
+.cta{
+    padding:60px 30px;
+    text-align:center;
+    background:#0a0a0a;
+    border-top:1px solid var(--border);
+}
+
+.cta h2{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.cta button{
+    padding:15px 35px;
+    background:var(--primary);
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cta button:hover{
+    transform:scale(1.1);
+}
+
+/* FOOTER */
+footer{
+    padding:25px;
+    text-align:center;
+    background:#000;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+}
+
+/* MOBILE BOTTOM NAV */
+.bottom-nav{
+    display:none;   /* desktop par hide */
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#111;
+    border-top:1px solid var(--border);
+    padding:12px 0;
+    justify-content:space-around;
+    z-index:2000;
+}
+@media(max-width:768px){
+    nav{display:none;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .cards,.test-grid{grid-template-columns:1fr;}
+
+    .bottom-nav{
+        display:flex;   /* sirf mobile */
+    }
+
+    body{
+        padding-bottom:80px;
+    }
+}
+
+
+.bottom-nav a{
+    text-decoration:none;
+    color:var(--muted);
+    text-align:center;
+    font-size:12px;
+}
+
+.bottom-nav i{
+    font-size:20px;
+    display:block;
+    margin-bottom:4px;
+}
+
+.bottom-nav a.active{
+    color:var(--primary);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav{display:none;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .cards,.test-grid{grid-template-columns:1fr;}
+    .bottom-nav{display:flex;}
+     footer{
+      display: none;
+    }
+    body{padding-bottom:80px;}
+}
+
+@media(max-width:480px){
+    .stats-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PARKINI</div>
+    <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+</nav>
+
+</header>
+
+<section class="hero">
+    <h1>Smart Parking App</h1>
+    <p>Find, reserve and manage parking with a fully digital and secure experience.</p>
+</section>
+
+<section class="stats">
+    <div class="stats-grid">
+        <div class="stat"><h2>1000+</h2><p>Parking Spots</p></div>
+        <div class="stat"><h2>95%</h2><p>Happy Users</p></div>
+        <div class="stat"><h2>24/7</h2><p>Support</p></div>
+        <div class="stat"><h2>Fast</h2><p>Booking</p></div>
+    </div>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>Find Parking</h3>
+        <p>Real-time parking availability around you.</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-clock"></i>
+        <h3>Book Instantly</h3>
+        <p>Reserve your spot in seconds.</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-credit-card"></i>
+        <h3>Secure Payments</h3>
+        <p>Multiple safe payment options.</p>
+    </div>
+</section>
+
+<section class="testimonials">
+    <h1 class="f22">⭐ User Experience & Feedback</h1>
+    <div class="test-grid">
+        <div class="test"><p>“Simple and hassle-free parking.”</p><strong>Usama Shamshiri</strong></div>
+        <div class="test"><p>“Clean UI and fast booking.”</p><strong>Muhammad Zeeshan</strong></div>
+        <div class="test"><p>“Reliable and top parking app.”</p><strong>Adil Amin</strong></div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Download Parkini Now</h2>
+    <button>Get Started</button>
+</section>
+
+<footer>
+    © 2025 Parkini. All rights reserved.
+</footer>
+
+<!-- MOBILE ICON NAV -->
+<div class="bottom-nav">
+    <a href="index.html" class="active">
+        <i class="fas fa-home"></i>
+        Home
+    </a>
+    <a href="about.html">
+        <i class="fas fa-circle-info"></i>
+        About
+    </a>
+    <a href="contact.html">
+        <i class="fas fa-envelope"></i>
+        Contact
+    </a>
+    <a href="login.html">
+        <i class="fas fa-right-to-bracket"></i>
+        Login
+    </a>
+</div>
+<script>
+function goHome() {
+  window.location.href = "index.html";
+  window.location.href = "login.html";
+  window.location.href = "contact.html";
+}
+</script>
+
+</body>
+</html>

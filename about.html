@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Parkini - Smart Parking System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #caff33;
+  --bg: #000;
+  --card: #111;
+  --card-hover: #1a1a1a;
+  --text: #fff;
+  --muted: #aaa;
+  --border: #222;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI',sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top:0;
+  width:100%;
+  padding: 20px 50px;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom:1px solid var(--border);
+}
+
+.logo { color: var(--primary); font-size:24px; font-weight:700; }
+
+/* DESKTOP NAVIGATION */
+nav.desktop-nav a {
+  color: var(--text);
+  margin-left:20px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav.desktop-nav a:hover,
+nav.desktop-nav a.active { color: var(--primary); }
+
+/* MOBILE HOME BUTTON */
+.mobile-home {
+  display: none;
+  background: var(--primary);
+  border: none;
+  color: var(--bg);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size:16px;
+  transition: 0.3s;
+}
+.mobile-home i { margin-right:5px; }
+.mobile-home:hover { background:#fff200; }
+
+/* Show mobile button only on mobile */
+@media(max-width:768px){
+  .mobile-home { display:none; }
+  .desktop-nav { display:none; }
+}
+
+/* HERO */
+.hero {
+  padding: 120px 40px 60px;
+  text-align:center;
+}
+
+.hero h1 { font-size:48px; color: var(--primary); margin-bottom:10px; }
+.hero p { color: var(--muted); font-size:18px; max-width:600px; margin:auto; }
+
+/* ABOUT SECTION */
+.about {
+  padding:60px 40px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  max-width:1200px;
+  margin:auto;
+}
+
+.about-text {
+  flex:1;
+  min-width:280px;
+  padding:20px;
+}
+
+.about-text h2 {
+  color: var(--primary);
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+.about-text p {
+  color: var(--muted);
+  margin-bottom:15px;
+  font-size:16px;
+}
+
+/* ABOUT IMAGE */
+.about-image {
+  flex:1;
+  min-width:280px;
+  padding:20px;
+  text-align:center;
+}
+
+.about-image img {
+  max-width:100%;
+  border-radius:20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition:.3s;
+}
+
+.about-image img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,255,51,0.5);
+}
+.bottom-nav{
+    display:none;   /* desktop par hide */
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#111;
+    border-top:1px solid var(--border);
+    padding:12px 0;
+    justify-content:space-around;
+    z-index:2000;
+}
+@media(max-width:768px){
+    nav{display:none;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .cards,.test-grid{grid-template-columns:1fr;}
+
+    .bottom-nav{
+        display:flex;   /* sirf mobile */
+    }
+
+    body{
+        padding-bottom:80px;
+    }
+}
+
+
+.bottom-nav a{
+    text-decoration:none;
+    color:var(--muted);
+    text-align:center;
+    font-size:12px;
+}
+
+.bottom-nav i{
+    font-size:20px;
+    display:block;
+    margin-bottom:4px;
+}
+
+.bottom-nav a.active{
+    color:var(--primary);
+}
+
+
+/* FEATURE CARDS */
+.features {
+  padding:60px 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.feature-card {
+  background: var(--card);
+  padding:35px 20px;
+  border-radius:20px;
+  text-align:center;
+  transition:.4s;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.feature-card i {
+  font-size:42px;
+  color: var(--primary);
+  margin-bottom: 15px;
+  transition:.3s;
+}
+
+.feature-card h3 {
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+
+.feature-card:hover {
+  background: var(--card-hover);
+  transform:translateY(-10px) scale(1.03);
+}
+
+.feature-card:hover i { color: #fff200; }
+
+/* FOOTER */
+footer {
+  padding:25px;
+  text-align:center;
+  background:#000;
+  border-top:1px solid var(--border);
+  color: var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .about { flex-direction: column; text-align:center; }
+  .about-text, .about-image { padding:10px; }
+}
+
+@media(max-width:768px){
+  .features { grid-template-columns:1fr; }
+  footer{
+    display: none;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Parkini</div>
+
+  <!-- DESKTOP NAV -->
+  <nav class="desktop-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+  </nav>
+
+  <!-- MOBILE HOME BUTTON -->
+  <button class="mobile-home" ><i class="fas fa-home"></i> Home</button>
+</header>
+
+<section class="hero">
+  <h1>About Parkini</h1>
+  <p>Your smart parking companion. Reserve, manage and pay for parking spaces digitally, quickly, and safely.</p>
+</section>
+
+<section class="about">
+  <div class="about-text">
+    <h2>Smart Parking System</h2>
+    <p>Parkini provides a fully digital experience that simplifies parking for drivers of all types. Using advanced real-time technology, the system allows users to find available parking spaces instantly, eliminating the need to drive around searching for a spot and wasting precious time.</p>
+    
+    <p>With Parkini, you can easily book your parking slot in seconds, manage multiple vehicles under a single account, and make safe online payments through various payment methods. The platform ensures a smooth, hassle-free experience from arrival to departure.</p>
+    
+    <p>Our smart parking solution not only benefits drivers but also helps reduce traffic congestion in busy urban areas, improves parking efficiency, and contributes to a cleaner environment by minimizing unnecessary vehicle emissions. Parkini combines convenience, security, and efficiency, making it the ultimate choice for modern parking management.</p>
+  </div>
+
+  <div class="about-image">
+    <img src="par.png" alt="Smart Parking">
+  </div>
+</section>
+<div class="bottom-nav">
+    <a href="index.html" >
+        <i class="fas fa-home"></i>
+        Home
+    </a>
+    <a href="about.html"class="active">
+        <i class="fas fa-circle-info"></i>
+        About
+    </a>
+    <a href="contact.html">
+        <i class="fas fa-envelope"></i>
+        Contact
+    </a>
+    <a href="login.html">
+        <i class="fas fa-right-to-bracket"></i>
+        Login
+    </a>
+</div>
+<footer>
+  © 2025 Parkini. All rights reserved.
+</footer>
+
+<script>
+
+</script>
+
+</body>
+</html>

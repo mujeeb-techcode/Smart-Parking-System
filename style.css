@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #0d0f1a;
+  color: white;
+}
+
+.app {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.screen {
+  width: 260px;
+  height: 520px;
+  background: #121428;
+  border-radius: 25px;
+  padding: 15px;
+  position: relative;
+}
+
+h2 span {
+  color: #ffb703;
+}
+
+.vehicle-types {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.vehicle-types button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: #1c1f3a;
+  color: white;
+  cursor: pointer;
+}
+
+.vehicle-types .active {
+  background: #ffb703;
+  color: black;
+}
+
+.car-img {
+  height: 200px;
+  background: linear-gradient(#ffb703, #b57f00);
+  border-radius: 20px;
+  margin-top: 30px;
+}
+
+.search {
+  background: #1c1f3a;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.map {
+  height: 260px;
+  background: #0b0d1a;
+  margin: 15px 0;
+  border-radius: 15px;
+  position: relative;
+}
+
+.route {
+  width: 2px;
+  height: 200px;
+  background: #4dabf7;
+  position: absolute;
+  left: 50%;
+  top: 20px;
+}
+
+.pin {
+  width: 12px;
+  height: 12px;
+  background: #ffb703;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 30px;
+  left: 47%;
+}
+
+.card {
+  background: #1c1f3a;
+  padding: 12px;
+  border-radius: 15px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.slot {
+  height: 40px;
+  border-radius: 8px;
+}
+
+.available {
+  background: #1f7aec;
+}
+
+.locked {
+  background: #ffb703;
+}
+
+.selected {
+  background: #2ecc71;
+}
+
+.book {
+  width: 100%;
+  padding: 12px;
+  background: #888;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+}

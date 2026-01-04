@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings - Parkini</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary:#caff33; --bg:#000; --card:#111; --text:#fff; --muted:#aaa; --border:#222;
+}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;margin:0;padding:0;}
+header{padding:20px 40px;border-bottom:1px solid var(--border);}
+.logo{color:var(--primary);font-size:24px;font-weight:bold;}
+.booking-grid{max-width:1000px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.booking-card{background:var(--card);padding:20px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.4);}
+.booking-card h3{color:var(--primary);margin-bottom:10px;}
+.booking-card p{color:var(--muted);margin-bottom:5px;font-size:14px;}
+.booking-card span{color:#fff200;font-weight:600;}
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;width:100%;background:#111;border-top:1px solid var(--border);padding:12px 0;justify-content:space-around;z-index:2000;}
+.bottom-nav a{text-decoration:none;color:var(--muted);text-align:center;font-size:12px;}
+.bottom-nav i{font-size:20px;display:block;margin-bottom:4px;}
+.bottom-nav a.active{color:var(--primary);}
+@media(max-width:768px){.bottom-nav{display:flex;}}
+</style>
+</head>
+<body>
+<header><div class="logo">Parkini</div></header>
+
+<section class="booking-grid">
+  <div class="booking-card">
+    <h3>Booking ID: #PK-10245</h3>
+    <p>Location: Gulberg Parking</p>
+    <p>Vehicle: ABC-123</p>
+    <p>Date: 04 Jan 2026</p>
+    <p>Time: 10:00 AM – 12:00 PM</p>
+    <p>Payment: <span>Paid</span></p>
+  </div>
+  <div class="booking-card">
+    <h3>Booking ID: #PK-10246</h3>
+    <p>Location: Market Street Garage</p>
+    <p>Vehicle: XYZ-456</p>
+    <p>Date: 05 Jan 2026</p>
+    <p>Time: 02:00 PM – 04:00 PM</p>
+    <p>Payment: <span>Pending</span></p>
+  </div>
+</section>
+
+<div class="bottom-nav">
+    <a href="profile.html"><i class="fas fa-home"></i>Home</a>
+    <a href="findparking.html"><i class="fas fa-location-dot"></i>Find Parking</a>
+    <a href="booking.html"><i class="fas fa-ticket"></i>Book Parking</a>
+    <a href="payment.html"><i class="fas fa-credit-card"></i>Payment</a>
+    <a href="login.html"><i class="fas fa-right-to-bracket"></i>Logout</a>
+</div>
+</body>
+</html>

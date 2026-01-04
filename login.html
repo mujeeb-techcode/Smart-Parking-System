@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parkini – Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --primary:#caff33;
+    --bg:#000;
+    --card:#111;
+    --card-hover:#1a1a1a;
+    --text:#fff;
+    --muted:#aaa;
+    --border:#222;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* HEADER (same as home) */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 50px;
+    background:#000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    color:var(--primary);
+    font-size:24px;
+    font-weight:700;
+}
+
+nav a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+nav a:hover{
+    color:var(--primary);
+}
+
+/* LOGIN SECTION */
+.auth-wrapper{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-top:80px;
+}
+
+/* LOGIN CARD (same vibe as .card) */
+.auth-card{
+    background:var(--card);
+    width:380px;
+    padding:40px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    text-align:center;
+    animation:fadeUp 1s ease;
+}
+
+.auth-card h2{
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+/* INPUTS */
+.auth-card input{
+    width:100%;
+    padding:14px 10px;
+    margin:18px 0;
+    background:transparent;
+    border:none;
+    border-bottom:2px solid var(--border);
+    color:var(--text);
+    font-size:15px;
+}
+
+.auth-card input::placeholder{
+    color:var(--muted);
+}
+
+.auth-card input:focus{
+    outline:none;
+    border-bottom-color:var(--primary);
+}
+
+/* BUTTON (same as CTA) */
+.auth-card button{
+    width:100%;
+    padding:15px;
+    margin-top:25px;
+    background:var(--primary);
+    border:none;
+    border-radius:30px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.auth-card button:hover{
+    transform:scale(1.08);
+}
+
+/* TOGGLE TEXT */
+.toggle-text{
+    margin-top:20px;
+    font-size:14px;
+    color:var(--muted);
+}
+
+.toggle-text span{
+    color:var(--primary);
+    cursor:pointer;
+    font-weight:600;
+}
+/* MOBILE BOTTOM NAV */
+.bottom-nav{
+    display:none;   /* desktop par hide */
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#111;
+    border-top:1px solid var(--border);
+    padding:12px 0;
+    justify-content:space-around;
+    z-index:2000;
+}
+@media(max-width:768px){
+    nav{display:none;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .cards,.test-grid{grid-template-columns:1fr;}
+
+    .bottom-nav{
+        display:flex;   /* sirf mobile */
+    }
+ footer{
+      display: none;
+    }
+    body{
+        padding-bottom:80px;
+    }
+}
+
+
+.bottom-nav a{
+    text-decoration:none;
+    color:var(--muted);
+    text-align:center;
+    font-size:12px;
+}
+
+.bottom-nav i{
+    font-size:20px;
+    display:block;
+    margin-bottom:4px;
+}
+
+.bottom-nav a.active{
+    color:var(--primary);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    nav{display:none;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .cards,.test-grid{grid-template-columns:1fr;}
+    .bottom-nav{display:flex;}
+    body{padding-bottom:80px;}
+    footer{
+      display: none;
+    }
+}
+
+@media(max-width:480px){
+    .stats-grid{grid-template-columns:1fr;}
+     footer{
+      display: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PARKINI</div>
+    <nav>
+       <a href="index.html" >Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html" class="active">Login</a>
+    </nav>
+</header>
+
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <h2  style="color: #caff33;" id="formTitle">Login</h2>
+
+        <form>
+<input type="text" id="username" placeholder="Username" required>
+<input type="password" id="password" placeholder="Password" required>
+            <input type="email" placeholder="Email" id="emailField" style="display:none;">
+            <button onclick="login()">Continue</button>
+            
+        </form>
+
+        <p class="toggle-text" id="toggleText">
+            Don't have an account?
+            <span onclick="toggleForm()">Register</span>
+        </p>
+      </br>
+        <p style="color: #caff33;" id="forget">Forget password</p>
+    </div>
+</section>
+<!-- MOBILE ICON NAV -->
+<div class="bottom-nav">
+    <a href="index.html" >
+        <i class="fas fa-home"></i>
+        Home
+    </a>
+    <a href="about.html">
+        <i class="fas fa-circle-info"></i>
+        About
+    </a>
+    <a href="contact.html">
+        <i class="fas fa-envelope"></i>
+        Contact
+    </a>
+    <a href="login.html"class="active">
+        <i class="fas fa-right-to-bracket"></i>
+        Login
+    </a>
+</div>
+
+
+<script>
+let isLogin = true;
+
+function toggleForm(){
+    const title = document.getElementById("formTitle");
+    const email = document.getElementById("emailField");
+    const text = document.getElementById("toggleText");
+
+    if(isLogin){
+        title.innerText = "Register";
+        email.style.display = "block";
+        text.innerHTML = 'Already have an account? <span onclick="toggleForm()">Login</span>';
+        document.getElementById("forget").style.display = "none";
+
+    }else{
+        title.innerText = "Login";
+        email.style.display = "none";
+        text.innerHTML = 'Don\'t have an account? <span onclick="toggleForm()">Register</span>';
+        document.getElementById("forget").style.display = "block";
+    }
+    isLogin = !isLogin;
+}
+
+// Hardcoded credentials
+const validUsername = "Mujeeb";
+const validPassword = "123456";
+
+ function login () {
+ event.preventDefault(); 
+const username = document.getElementById("username").value;
+const password = document.getElementById("password").value;
+
+
+
+  // Check if email & password match the hardcoded ones
+  if(username == validUsername && password == validPassword) {
+    // Login successful → redirect to profile
+    window.location.href = "/profile.html";
+  } else {
+    alert("Invalid email or password!"); // Show error if not match
+  }
+};
+
+
+function goHome() {
+  window.location.href = "index.html";
+  window.location.href = "login.html";
+  window.location.href = "contact.html";
+}
+
+
+
+</script>
+
+</body>
+</html>

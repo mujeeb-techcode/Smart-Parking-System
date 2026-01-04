@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parkini Home</title> <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #caff33;
+      --bg: #000;
+      --card: #111;
+      --card-hover: #1a1a1a;
+      --text: #fff;
+      --muted: #aaa;
+      --border: #222;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+   header {
+  position: fixed;
+  top:0;
+  width:100%;
+  padding: 20px 50px;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom:1px solid var(--border);
+}
+
+.logo { color: var(--primary); font-size:24px; font-weight:700; }
+
+/* DESKTOP NAVIGATION */
+nav.desktop-nav a {
+  color: var(--text);
+  margin-left:20px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav.desktop-nav a:hover,
+nav.desktop-nav a.active { color: var(--primary); }
+
+/* HERO */
+.hero {
+  padding:120px 40px 60px;
+  text-align:center;
+}
+
+.hero h1 { font-size:48px; color: var(--primary); margin-bottom:10px; }
+.hero p { color: var(--muted); font-size:18px; max-width:600px; margin:auto; }
+
+    /* HERO */
+    .hero {
+      padding: 140px 40px 60px;
+      animation: fadeDown 1s ease;
+    }
+
+    .hero-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+      padding: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      max-width: 500px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 280px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transition: .3s;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 35px rgba(0, 255, 51, 0.5);
+      /* subtle neon glow */
+    }
+
+    /* CARDS */
+    .cards {
+      padding: 60px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 35px 20px;
+      border-radius: 20px;
+      text-align: center;
+      transition: .4s;
+      animation: fadeUp 1.2s ease;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .card i {
+      font-size: 42px;
+      color: var(--primary);
+      margin-bottom: 15px;
+      transition: .3s;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .card:hover i {
+      color: #fff200;
+      /* neon glow on hover */
+    }
+
+    /* MOBILE BOTTOM NAV */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #111;
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      justify-content: space-around;
+      z-index: 2000;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .bottom-nav i {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .bottom-nav a.active {
+      color: var(--primary);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px) {
+      .hero-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text,
+      .hero-image {
+        padding: 10px;
+      }
+    }
+
+    @media(max-width:768px) {
+      nav {
+        display: none;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .bottom-nav {
+        display: flex;
+      }
+
+      body {
+        padding-bottom: 80px;
+      }
+    }
+  </style>
+</head>
+
+<body> <!-- HEADER -->
+<header>
+  <div class="logo">Parkini</div>
+
+  <!-- DESKTOP NAV -->
+  <nav class="desktop-nav">
+    <a href="profile.html" class="active">Home</a>
+    <a href="findparking.html">Find Parking</a>
+    <a href="booking.html">Book Parking</a>
+    <a href="payment.html" >Payment</a>
+    <a href="login.html">Logout</a>
+    
+  </nav>
+</header>
+
+  <!-- MOBILE LOGOUT -->
+  <button class="mobile-logout" onclick="logout()">
+    <i class="fas fa-sign-out-alt"></i> Logout
+  </button>
+</header>
+
+<style>
+/* MOBILE LOGOUT BUTTON */
+.mobile-logout {
+  display: none; /* hidden by default */
+  background: var(--primary);
+  border: none;
+  color: var(--bg);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.mobile-logout i {
+  margin-right: 5px;
+}
+
+.mobile-logout:hover {
+  background: #fff200;
+}
+
+/* SHOW MOBILE LOGOUT ONLY ON MOBILE */
+@media(max-width:768px){
+  .mobile-logout {
+    display: inline-flex; /* show button on mobile */
+  }
+
+  .desktop-nav {
+    display: none; /* hide desktop profile on mobile */
+  }
+  .cards{
+    display: none;
+  }
+}
+</style>
+
+<script>
+function logout() {
+  window.location.href = "login.html";
+}
+</script>
+
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1>Welcome, Mujeeb!</h1>
+        <p>Find, book, and pay for your parking instantly. Manage your vehicles and get secure payments all in one
+          place.</p>
+      </div>
+      <div class="hero-image"><img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=80" alt="Parking">
+
+    </div>
+  </section> <!-- CARDS -->
+  <section class="cards">
+    <div class="card"> <i class="fas fa-map-marker-alt"></i>
+      <h3><a href="findparking.html" style="color:  #caff33;">Find Parking</a></h3>
+      <p>Locate nearby parking spaces quickly.</p>
+    </div>
+    <div class="card"> <i class="fas fa-clock"></i>
+      <h3><a href="booking.html" style="color:  #caff33;" >Book Instantly </a></h3>
+      <p>Reserve your parking spot in seconds.</p>
+    </div>
+    <div class="card"> <i class="fas fa-car"></i>
+      <h3><a href="vehcle.html" style="color:  #caff33;">Register Vehicle</a></h3>
+      <p>Add and manage your vehicles effortlessly.</p>
+    </div>
+    <div class="card"> <i class="fas fa-credit-card"></i>
+      <h3><a href="payment.html" style="color:  #caff33;">Secure Payments</a></h3>
+      <p>Make safe and fast online transactions.</p>
+    </div>
+  </section> <!-- MOBILE BOTTOM NAV -->
+  <div class="bottom-nav">
+    <a href="profile.html">
+        <i class="fas fa-home" class="active"></i>
+        Home
+    </a>
+   
+   
+    <a href="findparking.html" >
+        <i class="fas fa-location-dot"></i>
+        Find Parking
+    </a>
+     <a href="booking.html" >
+        <i class="fas fa-ticket"></i>
+        Booking
+        </a>
+    <a href="payment.html" >
+        <i class="fas fa-credit-card"></i>
+        Payment
+    </a>
+    <a href="login.html">
+        <i class="fas fa-right-to-bracket"></i>
+        Logout
+    </a>
+</div>
+</body>
+
+</html>

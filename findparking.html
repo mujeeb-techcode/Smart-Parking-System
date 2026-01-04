@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Parking - Parkini</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #caff33;
+  --bg: #000;
+  --card: #111;
+  --card-hover: #1a1a1a;
+  --text: #fff;
+  --muted: #aaa;
+  --border: #222;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI',sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top:0;
+  width:100%;
+  padding: 20px 50px;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom:1px solid var(--border);
+}
+
+.logo { color: var(--primary); font-size:24px; font-weight:700; }
+
+/* DESKTOP NAVIGATION */
+nav.desktop-nav a {
+  color: var(--text);
+  margin-left:20px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav.desktop-nav a:hover,
+nav.desktop-nav a.active { color: var(--primary); }
+
+/* HERO */
+.hero {
+  padding:120px 40px 60px;
+  text-align:center;
+}
+
+.hero h1 { font-size:48px; color: var(--primary); margin-bottom:10px; }
+.hero p { color: var(--muted); font-size:18px; max-width:600px; margin:auto; }
+
+/* SEARCH BAR */
+.search-section {
+  text-align:center;
+  margin:30px auto;
+}
+
+.search-section input {
+  padding:15px;
+  width:60%;
+  max-width:400px;
+  border-radius:10px 0 0 10px;
+  border:none;
+  background: var(--card);
+  color: var(--text);
+  font-size:16px;
+}
+
+.search-section button {
+  padding:15px 25px;
+  border:none;
+  border-radius:0 10px 10px 0;
+  background: var(--primary);
+  color: var(--bg);
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.search-section button:hover {
+  background:#fff200;
+  color:#000;
+}
+
+/* PARKING SPOTS GRID */
+.parking-grid {
+  max-width:1200px;
+  margin:30px auto 100px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:0 20px;
+}
+
+.parking-card {
+  background: var(--card);
+  padding:25px 20px;
+  border-radius:20px;
+  transition:.3s;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.parking-card:hover {
+  background: var(--card-hover);
+  transform:translateY(-5px);
+}
+
+.parking-card h3 { color: var(--primary); margin-bottom:10px; }
+.parking-card p { color: var(--muted); font-size:14px; line-height:1.5; }
+.parking-card span { display:block; margin-top:10px; font-weight:600; color: #fff200; }
+
+/* BOTTOM NAV */
+.bottom-nav{
+    display:none;  
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#111;
+    border-top:1px solid var(--border);
+    padding:12px 0;
+    justify-content:space-around;
+    z-index:2000;
+}
+
+@media(max-width:768px){
+    nav{display:none;}
+    .bottom-nav{ display:flex; }
+    body{ padding-bottom:8px; }
+   footer{display: none;}
+}
+
+.bottom-nav a{
+    text-decoration:none;
+    color:var(--muted);
+    text-align:center;
+    font-size:12px;
+}
+
+.bottom-nav i{
+    font-size:20px;
+    display:block;
+    margin-bottom:4px;
+}
+
+.bottom-nav a.active{ color:var(--primary); }
+
+/* FOOTER */
+footer {
+  padding:25px;
+  text-align:center;
+  background:#000;
+  border-top:1px solid var(--border);
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Parkini</div>
+
+  <!-- DESKTOP NAV -->
+  <nav class="desktop-nav">
+    <a href="profile.html">Home</a>
+    <a href="findparking.html" class="active">Find Parking</a>
+    <a href="booking.html">Book Parking</a>
+    <a href="payment.html" >Payment</a>
+    <a href="login.html">Logout</a>
+    
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Find Parking</h1>
+  <p>Search and reserve parking spots in your area quickly and safely.</p>
+</section>
+
+<section class="search-section">
+  <input type="text" placeholder="Enter location, street, or city...">
+  <button><i class="fas fa-search"></i> Search</button>
+</section>
+
+<section class="parking-grid">
+  <div class="parking-card">
+    <h3 ><a href="vehcle.html" style="color:#caff33 ;">City Center Parking</a></h3>
+    <p>Available spots: 12</p>
+    <span>RS 150/hr</span>
+  </div>
+  <div class="parking-card">
+    <h3><a href="vehcle.html" style="color:#caff33 ;">Market Street Garage</a></h3>
+    <p>Available spots: 5</p>
+    <span>RS 250/hr</span>
+  </div>
+  <div class="parking-card">
+    <h3><a href="vehcle.html" style="color:#caff33 ;">Riverside Lot</a></h3>
+    <p>Available spots: 8</p>
+    <span>RS 200/hr</span>
+  </div>
+  <div class="parking-card">
+    <h3><a href="vehcle.html" style="color:#caff33 ;">Downtown Plaza</a></h3>
+    <p>Available spots: 3</p>
+    <span>RS 300/hr</span>
+  </div>
+</section>
+
+<div class="bottom-nav">
+    <a href="profile.html">
+        <i class="fas fa-home"></i>
+        Home
+    </a>
+   
+   
+    <a href="findparking.html" class="active">
+        <i class="fas fa-location-dot"></i>
+        Find Parking
+    </a>
+     <a href="booking.html" >
+        <i class="fas fa-ticket"></i>
+        Booking
+        </a>
+    <a href="payment.html" >
+        <i class="fas fa-credit-card"></i>
+        Payment
+    </a>
+    <a href="login.html">
+        <i class="fas fa-right-to-bracket"></i>
+        Logout
+    </a>
+</div>
+<section class="search-section">
+  <input type="text" id="searchInput" placeholder="Enter location, street, or city...">
+  <button type="button" onclick="searchParking()">
+    <i class="fas fa-search"></i> Search
+  </button>
+</section>
+
+<script>
+function searchParking() {
+  const input = document.getElementById("searchInput").value.trim();
+  if(input === "") {
+    alert("Please enter a location first!");
+    return;
+  }
+  // yahan aap search logic ya redirect kar sakte ho
+  alert("Searching for: " + input);
+}
+</script>
+
+
+<footer>
+  © 2025 Parkini. All rights reserved.
+</footer>
+
+</body>
+</html>

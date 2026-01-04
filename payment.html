@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - Parkini</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #caff33;
+  --bg: #000;
+  --card: #111;
+  --card-hover: #1a1a1a;
+  --text: #fff;
+  --muted: #aaa;
+  --border: #222;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ================= HEADER ================= */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 50px;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.logo {
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* DESKTOP NAV */
+.desktop-nav a {
+  color: var(--text);
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+.desktop-nav a.active,
+.desktop-nav a:hover {
+  color: var(--primary);
+}
+
+/* ================= HERO ================= */
+.hero {
+  padding: 120px 40px 50px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: auto;
+}
+
+/* ================= PAYMENT FORM ================= */
+.payment-section {
+  max-width: 600px;
+  margin: 30px auto 100px;
+  padding: 20px;
+}
+
+.payment-section h2 {
+  text-align: center;
+  font-size: 32px;
+  color: var(--primary);
+  margin-bottom: 25px;
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.payment-form input,
+.payment-form select {
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.payment-form input:focus,
+.payment-form select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.payment-form button {
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--bg);
+}
+
+.payment-form button:hover {
+  background: #fff200;
+}
+
+/* ================= BOTTOM NAV ================= */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+  justify-content: space-around;
+  z-index: 2000;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.bottom-nav i {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 3px;
+}
+
+.bottom-nav a.active {
+  color: var(--primary);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* ================= MOBILE FIX ================= */
+@media (max-width: 768px) {
+
+  header {
+    padding: 15px 20px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 100px 20px 30px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .payment-section {
+    padding: 15px;
+    margin-bottom: 90px;
+  }
+
+  .payment-section h2 {
+    font-size: 24px;
+  }
+
+  .payment-form input,
+  .payment-form select {
+    font-size: 14px;
+    padding: 13px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .payment-form button {
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  .bottom-nav {
+    display: flex;
+  }
+
+  footer {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Parkini</div>
+  <nav class="desktop-nav">
+    <a href="profile.html">Home</a>
+    <a href="findparking.html">Find Parking</a>
+    <a href="booking.html">Book Parking</a>
+    <a href="payment.html" class="active">Payment</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1><i class="fas fa-credit-card"></i> Secure Payment</h1>
+  <p>Complete your parking payment safely and quickly.</p>
+</section>
+
+<section class="payment-section">
+  <h2>Payment Details</h2>
+
+  <form class="payment-form">
+    <input type="text" placeholder="Card Holder Name" required>
+    <input type="text" placeholder="Card Number" maxlength="16" required>
+
+    <div class="row">
+      <input type="text" placeholder="MM/YY" required>
+      <input type="text" placeholder="CVV" required>
+    </div>
+
+    <select required>
+      <option value="">Select Payment Method</option>
+      <option>Visa</option>
+      <option>MasterCard</option>
+      <option>Easypaisa</option>
+      <option>JazzCash</option>
+    </select>
+
+    <button type="submit">
+      <i class="fas fa-lock"></i> <a href="seccc.html" style="color: #000;">Pay Now</a>
+    </button>
+  </form>
+</section>
+
+<div class="bottom-nav">
+  <a href="profile.html"><i class="fas fa-home"></i>Home</a>
+  <a href="findparking.html"><i class="fas fa-location-dot"></i>Find Parking</a>
+  <a href="booking.html"><i class="fas fa-ticket"></i>Booking</a>
+  <a href="payment.html" class="active"><i class="fas fa-credit-card"></i>Payment</a>
+  <a href="login.html"><i class="fas fa-right-to-bracket"></i>Logout</a>
+</div>
+
+<footer>
+  © 2025 Parkini. All rights reserved.
+</footer>
+
+</body>
+</html>
